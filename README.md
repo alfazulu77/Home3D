@@ -105,6 +105,12 @@ Per partire da zero: **Piani → Casa vuota**. Per riavere l'esempio: **Piani �
 
 **5. Piani:** tocca **Piani** per aggiungerne uno con lo stesso perimetro, copiare quello attuale o creare un'area esterna a parte. L'occhio sceglie quale disegnare, le frecce cambiano l'ordine.
 
+**Copiare e incollare un piano:** 📐 → **Piani** → **Incolla o copia un piano**.
+
+- **Copia il codice di questo piano** dà un testo da conservare o da usare in un'altra casa. Contiene anche i nomi dei dispositivi collegati: toglili prima di darlo ad altri.
+- Incolla il testo nel riquadro, poi scegli **Aggiungi come piano nuovo** oppure **Sostituisci questo piano** (due tocchi per conferma). Gli altri piani restano come sono.
+- Premi **Salva** per tenerlo; la freccia torna indietro. Incolla solo codici di cui ti fidi.
+
 **6. Mobili** (tasto 🛋️): **Aggiungi** apre il catalogo. Tocca un mobile per girarlo, ingrandirlo, alzarlo, colorarlo, collegarlo a un dispositivo o toglierlo; trascinalo per spostarlo. Per una **luce** apri 🛋️ → **Aggiungi** → **Luci**, scegli la lampada, trascinala e collegala: vale anche se la casa è scritta in YAML. Le frecce **Sposta** muovono il mobile di 5 cm, come lo vedi sullo schermo.
 
 **Mobili su misura:** 🛋️ → **Aggiungi** → **Su misura, a pezzi**, poi **Costruisci a pezzi**. Aggiungi pannelli, blocchi, gambe, cassetti, ante, vetri, cuscini, cilindri, sfere e strisce luminose; per ogni pezzo scegli misure in cm, altezza da terra, colore e posizione. Il mobile finito resta in **I miei mobili**, su tutti i piani.
@@ -234,6 +240,12 @@ To start from scratch: **Floors → Empty house**. To get the sample back: **Flo
 
 **5. Floors:** tap **Floors** to add one with the same outline, copy the current one or create a separate outdoor area. The eye picks the one to draw, the arrows change the order.
 
+**Copying and pasting a floor:** 📐 → **Floors** → **Paste or copy a floor**.
+
+- **Copy the code of this floor** gives you a text to keep or to use in another house. It also holds the names of linked devices: remove them before sharing it.
+- Paste the text in the box, then pick **Add as a new floor** or **Replace this floor** (two taps to confirm). The other floors stay as they are.
+- Press **Save** to keep it; the arrow undoes it. Only paste code you trust.
+
 **6. Furniture** (🛋️ button): **Add** opens the catalogue. Tap an item to turn, resize, raise, colour, link or remove it; drag to move it. For a **light** open 🛋️ → **Add** → **Lights**, pick a lamp, drag it and link it: it works even when the house is written in YAML. The **Move** arrows shift an item by 5 cm, as seen on screen.
 
 **Custom furniture:** 🛋️ → **Add** → **Custom, piece by piece**, then **Build from pieces**. Add panels, blocks, legs, drawers, doors, glass, cushions, cylinders, spheres and light strips, each with its size in cm, height, colour and position. Finished items stay under **My furniture** on every floor.
@@ -314,6 +326,7 @@ When one of these cards is installed, tapping the linked item opens it instead o
 
 ### Versioni / Changelog
 
+- **1.11.0** – incolla o copia un piano come testo; le copie dei piani scritti a mano si possono togliere e rinominare; corretto «Disegna la casa», che dalla 1.9.0 poteva non aprirsi / paste or copy a floor as text; copies of hand-written floors can be removed and renamed; fixed “Draw the house”, which could fail to open since 1.9.0
 - **1.10.1** – il tempo che resta vale anche per gli script / the time left works for scripts too
 - **1.10.0** – le luci con il timer mostrano nome e tempo che resta / lights with a timer show their name and the time left
 - **1.9.0** – **Personaggi** da creare, che girano per casa evitando muri e mobili e aprendo le porte, con tasto per mostrarli o nasconderli; 68 nuovi mobili, oggetti e attrezzi nel catalogo, anche nella pianta 2D / **Characters** you can create, walking around walls and furniture and opening doors, with a button to show or hide them; 68 new furniture items, objects and tools in the catalogue, in the 2D plan too
