@@ -1,5 +1,6 @@
 /* Inglese: chiave = testo italiano / English, keyed by the Italian text */
 export const EN = {
+  'Automazioni': 'Automations', 'A che ora si spengono le luci accese': 'When lit lights will go off', 'Mostra l’ora': 'Show the time',
   'è sopra un muro della casa': 'is on top of a wall of the house', 'Questo piano viene dalla configurazione: si toglie da lì': 'This floor comes from the configuration: remove it there', 'Fa parte della casa originale: muri e misure sono bloccati': 'Part of the original house: walls and sizes are locked', 'Aggiungi stanze attorno alla tua casa: quella che c’è resta com’è': 'Add rooms around your house: what is there stays as it is',
   // catalogo / catalogue
   Soggiorno: 'Living room', Divano: 'Sofa', 'Divano ad angolo': 'Corner sofa', Poltrona: 'Armchair', Pouf: 'Pouf', Tavolino: 'Coffee table', Libreria: 'Bookcase', Presa: 'Socket', 'Wi-Fi a soffitto': 'Ceiling Wi-Fi', 'Tablet a muro': 'Wall tablet', 'Cubi contenitori': 'Storage cubes', 'PC con monitor': 'PC with monitor', 'Stampante 3D': '3D printer', 'Stampante 3D piccola': 'Small 3D printer', Bobine: 'Filament spools', Tappeto: 'Rug', 'Albero di Natale': 'Christmas tree', Pianta: 'Plant',

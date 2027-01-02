@@ -129,6 +129,8 @@ Dopo il primo **Salva** vale la casa salvata e le modifiche a `floors` non si ve
 
 **Timer delle luci:** se una luce accesa si spegnerà da sola, il suo pulsante mostra nome e tempo che resta; in alto trovi quelle degli altri piani. Il tempo si ricava dalle automazioni, dalle entità `timer` e dal conto alla rovescia del dispositivo. I minuti scritti a mano in [Home3D Dashboard](https://github.com/alfazulu77/Home3D-Dashboard) valgono anche qui.
 
+**Ora di spegnimento:** se una luce accesa verrà spenta da un'automazione a orario, all'alba o al tramonto, il pulsante mostra a che ora (es. «Abete 06:00»). Si mostra o si nasconde dal pulsante col cubo: **Viste → Automazioni → Mostra l'ora**, oppure con `programs: false`. Le automazioni le legge un amministratore; gli altri usano il riassunto `home3d_programs`, che resta in Home Assistant.
+
 **9. Personaggi** (solo amministratori): tocca il cubo e scorri fino a **Personaggi**.
 
 1. **Nuovo personaggio**: la casa si avvicina e lo vedi cambiare mentre lo crei. Il dado ne prepara uno a caso.
@@ -270,6 +272,8 @@ After the first **Save** the stored house is used and changes to `floors` no lon
 
 **Light timers:** if a lit light will switch itself off, its button shows its name and the time left; those on other floors are listed at the top. The time comes from automations, `timer` entities and the device's own countdown. Minutes typed in [Home3D Dashboard](https://github.com/alfazulu77/Home3D-Dashboard) apply here too.
 
+**Switch-off time:** if an automation will turn off a lit light at a set time, sunrise or sunset, its button shows when (e.g. “Tree 06:00”). Show or hide it from the cube button: **Views → Automations → Show the time**, or with `programs: false`. An administrator reads the automations; others use the `home3d_programs` summary, which stays in Home Assistant.
+
 **9. Characters** (administrators only): tap the cube and scroll to **Characters**.
 
 1. **New character**: the view moves closer and you see it change as you make it. The dice prepares a random one.
@@ -338,6 +342,7 @@ When one of these cards is installed, tapping the linked item opens it instead o
 
 ### Versioni / Changelog
 
+- **1.13.0** – ora di spegnimento delle automazioni sulle luci (`programs`) / switch-off time from automations on lights
 - **1.12.0** – ricerca per nome nel catalogo; finestre, porte, bocca di lupo e scaffali; `rev` e `replaces` per aggiornare dalla configurazione una casa già salvata / search by name in the catalogue; windows, doors, light well and shelves; `rev` and `replaces` update an already stored house from the config
 - **1.11.0** – incolla o copia un piano come testo; le copie dei piani scritti a mano si possono togliere e rinominare; corretto «Disegna la casa», che dalla 1.9.0 poteva non aprirsi / paste or copy a floor as text; copies of hand-written floors can be removed and renamed; fixed “Draw the house”, which could fail to open since 1.9.0
 - **1.10.1** – il tempo che resta vale anche per gli script / the time left works for scripts too
