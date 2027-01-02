@@ -1,5 +1,6 @@
 /* Inglese: chiave = testo italiano / English, keyed by the Italian text */
 export const EN = {
+  'Vista completa': 'Full view', 'Separa i piani': 'Pull the floors apart', 'Tocca un piano per entrare. I tre strati li separano': 'Tap a floor to go in. The three layers pull them apart',
   'Automazioni': 'Automations', 'A che ora si spengono le luci accese': 'When lit lights will go off', 'Mostra l’ora': 'Show the time',
   'è sopra un muro della casa': 'is on top of a wall of the house', 'Questo piano viene dalla configurazione: si toglie da lì': 'This floor comes from the configuration: remove it there', 'Fa parte della casa originale: muri e misure sono bloccati': 'Part of the original house: walls and sizes are locked', 'Aggiungi stanze attorno alla tua casa: quella che c’è resta com’è': 'Add rooms around your house: what is there stays as it is',
   // catalogo / catalogue

@@ -129,6 +129,8 @@ Dopo il primo **Salva** vale la casa salvata e le modifiche a `floors` non si ve
 
 **Timer delle luci:** se una luce accesa si spegnerà da sola, il suo pulsante mostra nome e tempo che resta; in alto trovi quelle degli altri piani. Il tempo si ricava dalle automazioni, dalle entità `timer` e dal conto alla rovescia del dispositivo. I minuti scritti a mano in [Home3D Dashboard](https://github.com/alfazulu77/Home3D-Dashboard) valgono anche qui.
 
+**Vista completa:** cubo → **Vista completa** mostra tutta la casa, con i piani uno sull'altro, i muri interi e il tetto. Di sera si illuminano le finestre delle stanze con la luce accesa. Tocca un piano per entrare, tocca di nuovo **Vista completa** per girare la casa, e il pulsante con i tre strati separa i piani per vedere dentro. L'ordine lo ricava dai nomi e dall'elenco dei piani: cantina e interrato vanno sotto, i piani esterni a terra. Se non è giusto, scrivi `level` sul piano (`-1` sotto terra, `0` terra, `1`, `2`…). Il tetto è ricostruito dalla forma della casa. I temi qui cambiano solo i colori.
+
 **Ora di spegnimento:** se una luce accesa verrà spenta da un'automazione a orario, all'alba o al tramonto, il pulsante mostra a che ora (es. «Abete 06:00»). Si mostra o si nasconde dal pulsante col cubo: **Viste → Automazioni → Mostra l'ora**, oppure con `programs: false`. Le automazioni le legge un amministratore; gli altri usano il riassunto `home3d_programs`, che resta in Home Assistant.
 
 **9. Personaggi** (solo amministratori): tocca il cubo e scorri fino a **Personaggi**.
@@ -152,7 +154,8 @@ I personaggi evitano muri e mobili e aprono le porte quando passano; quelle port
 |---|---|---|
 | `name` | `Home3D` | titolo |
 | `floors_at` | `right` | scelta dei piani: `top` in alto, `right` a destra |
-| `start` | `top` | vista all'apertura: `top`, `iso` (angolo), `front`, `back`, `left`, `right`, `2d` |
+| `start` | `top` | vista all'apertura: `top`, `iso` (angolo), `front`, `back`, `left`, `right`, `2d`, `tutta` (vista completa) |
+| `roof_color` | `#8a4b3a` | colore del tetto nella vista completa |
 | `height` | automatica | in una vista a **pannello** riempie lo schermo; altrove `min(78vh,760px)`. `full` = fino in fondo allo schermo, oppure una misura (`600px`, `80vh`) |
 | `north` | `0` | gradi: gira il sole rispetto alla casa |
 | `cut` | `1.45` | altezza dei muri nel disegno, in metri |
@@ -272,6 +275,8 @@ After the first **Save** the stored house is used and changes to `floors` no lon
 
 **Light timers:** if a lit light will switch itself off, its button shows its name and the time left; those on other floors are listed at the top. The time comes from automations, `timer` entities and the device's own countdown. Minutes typed in [Home3D Dashboard](https://github.com/alfazulu77/Home3D-Dashboard) apply here too.
 
+**Full view:** cube → **Full view** shows the whole house, floors on top of each other, with full walls and a roof. In the evening the windows of lit rooms glow. Tap a floor to go in, tap **Full view** again to turn the house, and the three-layers button pulls the floors apart to look inside. The order comes from the names and the list of floors: cellar and basement go below, outdoor floors at ground level. If it is wrong, set `level` on the floor (`-1` below ground, `0` ground, `1`, `2`…). The roof is rebuilt from the outline of the house. Themes only change the colours here.
+
 **Switch-off time:** if an automation will turn off a lit light at a set time, sunrise or sunset, its button shows when (e.g. “Tree 06:00”). Show or hide it from the cube button: **Views → Automations → Show the time**, or with `programs: false`. An administrator reads the automations; others use the `home3d_programs` summary, which stays in Home Assistant.
 
 **9. Characters** (administrators only): tap the cube and scroll to **Characters**.
@@ -295,7 +300,8 @@ Characters avoid walls and furniture and open doors as they pass; those doors on
 |---|---|---|
 | `name` | `Home3D` | title |
 | `floors_at` | `right` | floor buttons: `top` or `right` |
-| `start` | `top` | view when opened: `top`, `iso` (corner), `front`, `back`, `left`, `right`, `2d` |
+| `start` | `top` | view when opened: `top`, `iso` (corner), `front`, `back`, `left`, `right`, `2d`, `tutta` (full view) |
+| `roof_color` | `#8a4b3a` | roof colour in the full view |
 | `height` | automatic | in a **panel** view it fills the screen; elsewhere `min(78vh,760px)`. `full` = down to the bottom of the screen, or a size (`600px`, `80vh`) |
 | `north` | `0` | degrees: turns the sun around the house |
 | `cut` | `1.45` | wall height in the drawing, in metres |
@@ -342,6 +348,7 @@ When one of these cards is installed, tapping the linked item opens it instead o
 
 ### Versioni / Changelog
 
+- **1.14.0** – «Vista completa»: tutta la casa con i piani montati e il tetto; timer letti anche da `choose` e `if` / full view of the whole house with floors and roof; timers also read from `choose` and `if`
 - **1.13.1** – il timer si vede anche se l'automazione ha una condizione tra l'attesa e lo spegnimento / timers also show when an automation has a condition between the wait and the switch-off
 - **1.13.0** – ora di spegnimento delle automazioni sulle luci (`programs`) / switch-off time from automations on lights
 - **1.12.0** – ricerca per nome nel catalogo; finestre, porte, bocca di lupo e scaffali; `rev` e `replaces` per aggiornare dalla configurazione una casa già salvata / search by name in the catalogue; windows, doors, light well and shelves; `rev` and `replaces` update an already stored house from the config
