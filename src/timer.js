@@ -11,14 +11,14 @@ export function regole(h, id, c) {
   if (dom(id) === 'script') c = { triggers: [{ trigger: 'script' }], actions: c.sequence }; // uno script conta da quando parte / a script counts from when it starts
   const R = [], tr = L_(c.triggers ?? c.trigger).flatMap(t => t?.triggers ? L_(t.triggers) : t).filter(t => t && typeof t === 'object' && t.enabled !== false), co = L_(c.conditions ?? c.condition).filter(x => x && x.enabled !== false), bp = c.use_blueprint;
   if (bp) { const i = bp.input || {}; if (/motion_light/.test(bp.path || '') && i.motion_entity && i.light_target) { const s = sec(i.no_motion_wait ?? 120); if (!isNaN(s)) R.push({ a: id, t: 'stato', e: L_(i.motion_entity), to: 'off', s, off: colpite(h, { action: 'light.turn_off', target: i.light_target }), co: [] }); } return R; }
-  const pas = (L, base, s) => {
+  let pc = []; const pas = (L, base, s) => {
     for (const q of L_(L)) {
       if (!q || typeof q !== 'object' || q.enabled === false) continue; if (q.sequence && !q.repeat) { const r = pas(q.sequence, base, s); if (!r) return null; [base, s] = r; continue; }
       if (q.delay != null) { const d = sec(q.delay); if (isNaN(d)) return null; s += d; continue; }
       if (q.wait_for_trigger) { const w = L_(q.wait_for_trigger)[0], d = sec(w?.for); if (!w || (w.trigger || w.platform) !== 'state' || w.to == null || isNaN(d)) return null; base = { t: 'stato', e: L_(w.entity_id), to: L_(w.to).map(String)[0], run: true }; s = d; continue; }
-      if (q.wait_template || q.repeat || q.stop != null) return null; if (q.if || q.choose || q.parallel || q.condition || q.conditions) { if (q.condition && !/turn_off/.test(JSON.stringify(q))) return null; continue; }
+      if (q.wait_template || q.repeat || q.stop != null) return null; if (q.if || q.choose || q.parallel || q.condition || q.conditions) { /* condizione prima dello spegnimento: si controlla al momento / condition before switch-off: checked live */ if (q.condition) pc = [...pc, q]; continue; }
       const n = String(q.action || q.service || ''), to = L_(q.target?.entity_id ?? q.entity_id ?? q.data?.entity_id);
-      if (/\.turn_off$/.test(n) || q.type === 'turn_off') { const off = colpite(h, q); if (off.length) for (const b of [].concat(base)) if (s > 0 || b.s0 > 0 || b.t === 'timer') R.push({ a: id, ...b, s: s + (b.s0 || 0), off, co }); }
+      if (/\.turn_off$/.test(n) || q.type === 'turn_off') { const off = colpite(h, q); if (off.length) for (const b of [].concat(base)) if (s > 0 || b.s0 > 0 || b.t === 'timer') R.push({ a: id, ...b, s: s + (b.s0 || 0), off, co, ...(pc.length ? { pc } : {}) }); }
       const sc = /^script\.(turn_on|toggle)$/.test(n) ? to : dom(n) === 'script' && !/\.(turn_off|reload)$/.test(n) ? [n] : []; if (sc.length) for (const t of tr) if ((t.trigger || t.platform) === 'state') { const m = L_(t.entity_id).filter(i => dom(i) === 'binary_sensor'); if (m.length) R.push({ a: id, t: 'chiama', e: m, script: sc, off: [] }); }
       if (n === 'timer.start' && to.length) R.push({ a: id, t: 'avvia', timer: to });
     } return [base, s];
@@ -57,7 +57,7 @@ export function spegne(h, l, G = window.__home3dTimer) {
   const me = new Set([id]); for (const g of Object.values(S)) if (['light', 'switch', 'group'].includes(dom(g.entity_id)) && Array.isArray(g.attributes.entity_id) && g.attributes.entity_id.includes(id)) me.add(g.entity_id);
   for (const r of G?.R || []) { if (!r.off.some(x => me.has(x)) || S[r.a]?.state !== 'on') continue; const a = S[r.a], d = r.s * 1000; let fine = NaN;
     if (r.t === 'timer') { for (const i of r.e) if (S[i]?.state === 'active') fine = ms(S[i].attributes.finishes_at) + d; } else if (r.t === 'stato') { if (r.run && !(a.attributes.current > 0)) continue; const q = r.e.map(i => S[i]).filter(x => x?.state === r.to); if (!q.length || r.to === 'off' && r.e.some(i => dom(i) === 'binary_sensor' && S[i]?.state === 'on')) { if (r.to === 'off' && r.e.some(i => S[i]?.state === 'on')) F.push(d); continue; } fine = Math.min(...q.map(x => ms(x.last_changed) + d).filter(x => x > ora)); } else if (a.attributes.current > 0) fine = ms(a.attributes.last_triggered) + d;
-    if (isFinite(fine) && (r.t === 'corsa' || r.run || (r.co || []).every(c => vale(h, c, fine, id)))) su(fine, d); }
+    if (isFinite(fine) && (r.pc || []).every(c => vale(h, c, fine, id)) && (r.t === 'corsa' || r.run || (r.co || []).every(c => vale(h, c, fine, id)))) su(fine, d); }
   const dev = h.entities?.[id]?.device_id, n = parole(e.attributes.friendly_name || id.split('.')[1]), o = parole(id.split('.')[1]); for (const i in S) { const k = dom(i); if (k === 'timer') { if (S[i].state === 'active') { const a = parole(i.split('.')[1]), b = parole(S[i].attributes.friendly_name || ''); if (a && (a === o || a === n) || b && (b === n || b === o)) tim(i); } } else if (dev && (k === 'sensor' || k === 'number') && h.entities[i]?.device_id === dev && /count_?down|auto_?off_?time|time_?(left|remaining)|tempo_?r(imanente|esiduo)|timer/.test(i)) conta(h, i, su); }
   /* finche' c'e' movimento il conto non parte: `attesa` / while there is movement the countdown has not started: `attesa` */
   return T.sort((a, b) => a.fine - b.fine)[0] || (F.length ? { attesa: true, fine: Infinity, tot: Math.min(...F) } : null);

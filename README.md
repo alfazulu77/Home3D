@@ -342,6 +342,7 @@ When one of these cards is installed, tapping the linked item opens it instead o
 
 ### Versioni / Changelog
 
+- **1.13.1** – il timer si vede anche se l'automazione ha una condizione tra l'attesa e lo spegnimento / timers also show when an automation has a condition between the wait and the switch-off
 - **1.13.0** – ora di spegnimento delle automazioni sulle luci (`programs`) / switch-off time from automations on lights
 - **1.12.0** – ricerca per nome nel catalogo; finestre, porte, bocca di lupo e scaffali; `rev` e `replaces` per aggiornare dalla configurazione una casa già salvata / search by name in the catalogue; windows, doors, light well and shelves; `rev` and `replaces` update an already stored house from the config
 - **1.11.0** – incolla o copia un piano come testo; le copie dei piani scritti a mano si possono togliere e rinominare; corretto «Disegna la casa», che dalla 1.9.0 poteva non aprirsi / paste or copy a floor as text; copies of hand-written floors can be removed and renamed; fixed “Draw the house”, which could fail to open since 1.9.0
