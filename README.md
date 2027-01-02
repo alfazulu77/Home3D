@@ -97,6 +97,8 @@ Per partire da zero: **Piani → Casa vuota**. Per riavere l'esempio: **Piani �
 
 **Casa scritta a mano nella configurazione** (`floors` con `walls`): 📐 permette di aggiungere stanze, esterni e piani attorno a quella. Le stanze originali restano bloccate, di loro cambi solo luci, sensori e pavimento. Una porta messa dalla stanza nuova attraversa anche il muro esistente.
 
+Dopo il primo **Salva** vale la casa salvata e le modifiche a `floors` non si vedono più. Per farne entrare una, scrivi `rev: 1` nel piano o nell'oggetto cambiato, poi un numero più alto ogni volta: entra solo quello, il resto resta com'è. `replaces: Nome del piano` mette il piano nuovo al posto di un altro. Scrivi il lato nord tra virgolette: `side: 'n'`.
+
 **2. Porte e finestre:** tocca la stanza → **Aperture**. Scegli tipo, lato, distanza dal bordo (da sinistra o dall'alto) e larghezza. Basta metterle in una delle due stanze confinanti.
 
 **3. Luci e sensori:** tocca la stanza → **Luci**. Scegli il dispositivo e il tipo di lampada, poi temperatura e umidità. Per spostare una lampada toccala nel disegno e trascinala. Finché non è collegata, una luce si accende solo nel disegno, per prova.
@@ -113,9 +115,13 @@ Per partire da zero: **Piani → Casa vuota**. Per riavere l'esempio: **Piani �
 
 **6. Mobili** (tasto 🛋️): **Aggiungi** apre il catalogo. Tocca un mobile per girarlo, ingrandirlo, alzarlo, colorarlo, collegarlo a un dispositivo o toglierlo; trascinalo per spostarlo. Per una **luce** apri 🛋️ → **Aggiungi** → **Luci**, scegli la lampada, trascinala e collegala: vale anche se la casa è scritta in YAML. Le frecce **Sposta** muovono il mobile di 5 cm, come lo vedi sullo schermo.
 
+**Cercare un mobile:** in **Aggiungi** scrivi il nome accanto alla lente: l'elenco si restringe mentre scrivi.
+
+**Finestre, porte e scaffali:** 🛋️ → **Aggiungi** → **Finestre e porte** oppure **Scaffali**. Finestre e porte si agganciano da sole al muro più vicino e ne seguono lo spessore: trascinale lungo il muro. Sono disegnate sul muro; per aprire un varco vero usa 📐 → stanza → **Aperture**.
+
 **Mobili su misura:** 🛋️ → **Aggiungi** → **Su misura, a pezzi**, poi **Costruisci a pezzi**. Aggiungi pannelli, blocchi, gambe, cassetti, ante, vetri, cuscini, cilindri, sfere e strisce luminose; per ogni pezzo scegli misure in cm, altezza da terra, colore e posizione. Il mobile finito resta in **I miei mobili**, su tutti i piani.
 
-**Tapparelle:** 🛋️ → **Aggiungi** → **Finestre**. La tapparella va da sola sulla prima finestra libera della stanza; collegala alla sua `cover`. Le modifiche valgono per il piano che stai guardando.
+**Tapparelle:** 🛋️ → **Aggiungi** → **Finestre e porte**. La tapparella va da sola sulla prima finestra libera della stanza; collegala alla sua `cover`. Le modifiche valgono per il piano che stai guardando.
 
 **7. Feste** (tasto 🎉): scegli la festa e gli addobbi cambiano in tutta la casa. Con **Cambia da sola secondo la data** ci pensa la card, anche per i compleanni che scrivi (giorno/mese). Per aggiungere addobbi scegli prima la festa, poi 🛋️ → **Aggiungi**. In ogni mobile, **Si vede** decide se appare sempre o solo in una festa.
 
@@ -232,6 +238,8 @@ To start from scratch: **Floors → Empty house**. To get the sample back: **Flo
 
 **House hand-written in the configuration** (`floors` with `walls`): 📐 lets you add rooms, outdoor areas and floors around it. The original rooms stay locked; for those you only change lights, sensors and flooring. A door placed from the new room also goes through the existing wall.
 
+After the first **Save** the stored house is used and changes to `floors` no longer show. To bring one in, add `rev: 1` to the changed floor or item, then a higher number each time: only that part comes in, the rest stays. `replaces: Floor name` puts the new floor in place of another. Write the north side in quotes: `side: 'n'`.
+
 **2. Doors and windows:** tap the room → **Openings**. Pick type, side, distance from the corner (from the left or top) and width. Adding them to one of the two adjoining rooms is enough.
 
 **3. Lights and sensors:** tap the room → **Lights**. Pick the device and lamp type, then temperature and humidity. To move a lamp, tap it in the drawing and drag it. Until linked, a light only turns on in the drawing, as a sample.
@@ -248,9 +256,13 @@ To start from scratch: **Floors → Empty house**. To get the sample back: **Flo
 
 **6. Furniture** (🛋️ button): **Add** opens the catalogue. Tap an item to turn, resize, raise, colour, link or remove it; drag to move it. For a **light** open 🛋️ → **Add** → **Lights**, pick a lamp, drag it and link it: it works even when the house is written in YAML. The **Move** arrows shift an item by 5 cm, as seen on screen.
 
+**Finding an item:** in **Add**, type its name next to the magnifying glass: the list narrows as you type.
+
+**Windows, doors and shelves:** 🛋️ → **Add** → **Windows and doors** or **Shelves**. Windows and doors snap to the nearest wall and follow its thickness: drag them along it. They are drawn on the wall; to cut a real opening use 📐 → room → **Openings**.
+
 **Custom furniture:** 🛋️ → **Add** → **Custom, piece by piece**, then **Build from pieces**. Add panels, blocks, legs, drawers, doors, glass, cushions, cylinders, spheres and light strips, each with its size in cm, height, colour and position. Finished items stay under **My furniture** on every floor.
 
-**Shutters:** 🛋️ → **Add** → **Windows**. The shutter goes to the first free window of the room; link it to its `cover`. Changes apply to the floor you are looking at.
+**Shutters:** 🛋️ → **Add** → **Windows and doors**. The shutter goes to the first free window of the room; link it to its `cover`. Changes apply to the floor you are looking at.
 
 **7. Parties** (🎉 button): pick a party and the decorations change in the whole house. With **Change automatically by date** the card does it for you, including the birthdays you type (day/month). To add decorations, pick the party first, then 🛋️ → **Add**. On each item, **Shown** decides whether it appears always or only at one party.
 
@@ -326,6 +338,7 @@ When one of these cards is installed, tapping the linked item opens it instead o
 
 ### Versioni / Changelog
 
+- **1.12.0** – ricerca per nome nel catalogo; finestre, porte, bocca di lupo e scaffali; `rev` e `replaces` per aggiornare dalla configurazione una casa già salvata / search by name in the catalogue; windows, doors, light well and shelves; `rev` and `replaces` update an already stored house from the config
 - **1.11.0** – incolla o copia un piano come testo; le copie dei piani scritti a mano si possono togliere e rinominare; corretto «Disegna la casa», che dalla 1.9.0 poteva non aprirsi / paste or copy a floor as text; copies of hand-written floors can be removed and renamed; fixed “Draw the house”, which could fail to open since 1.9.0
 - **1.10.1** – il tempo che resta vale anche per gli script / the time left works for scripts too
 - **1.10.0** – le luci con il timer mostrano nome e tempo che resta / lights with a timer show their name and the time left
